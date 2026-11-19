@@ -144,7 +144,7 @@ The weighting has to come first, because $\Delta^3v$ belongs to each instrument 
 
 ### 5.1 X-line time and reconnection-frame velocity
 - **B in LMN.** B is rotated into LMN with the matrix from §5.3 (`pyspedas.tvector_rotate`).
-- **X-line index.** [`utils/helper_utils.bl_recx_idx`](../fipcore/utils/helper_utils.py) takes the index of maximum $|dB_L/dt|$ over the whole `trange` (computed with `np.gradient`). It also prints the index where $B_L$ crosses the midpoint of its start and end values, as a diagnostic, but the max-gradient index is the one used. Because the search covers the whole window, the choice of `trange` determines $t_X$.
+- **X-line index.** [`utils/helper_utils.bl_recx_idx`](../fipcore/utils/helper_utils.py) takes the index of maximum $|dB_L/dt|$ over the whole `trange` (computed with `np.gradient`). It also prints the index where $B_L$ crosses the midpoint of its start and end values, as a diagnostic, but the max-gradient index is the one used. Because the search covers the whole window, the choice of `trange` determines $t_X$. $B_L$ comes from the LMN matrix of §5.3, so `lmn_trange` also affects $t_X$, and through it $\mathbf{U}$, $\mathbf{E}'$ and every reconnection-frame result.
 - **Frame velocity.** $\mathbf{U} = \mathbf{V}_i(t_X)$, the interpolated ion bulk velocity at that sample (`vel_proc.vi_bl_flip`). It is one constant vector for the whole interval.
 - **Galilean shift of the measurements** (`vel_proc.vv_to_recx`): $\mathbf{v}' = \mathbf{v} - \mathbf{U}$. The value of $f$ is unchanged.
 - **Lorentz transform of the field** ([`analysis/evec_proc.evec_to_recx`](../fipcore/analysis/evec_proc.py)), applied at each time with the 30 ms-averaged $\mathbf{B}$:

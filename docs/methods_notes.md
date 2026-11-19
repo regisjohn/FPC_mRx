@@ -103,7 +103,7 @@ $$
 ## 6. Reference frames
 
 **X-line time and frame velocity.**
-- **X-line time.** The X-line crossing time $t_X$ is the time of maximum $|dB_L/dt|$ within the event interval, with $B_L$ the L component of the 30 ms-averaged field.
+- **X-line time.** The X-line crossing time $t_X$ is the time of maximum $|dB_L/dt|$ within the event interval, with $B_L$ the L component of the 30 ms-averaged field in the LMN system defined below (from the current sheet crossing window). The choice of that window therefore also sets $t_X$ and the frame velocity $\mathbf{U}$.
 - **Frame velocity.** The reconnection frame moves with the ion bulk velocity at that time, $\mathbf{U} = \mathbf{V}_i(t_X)$: a single constant velocity for the whole interval.
 - **Velocities.** Measurement velocities are Galilean-shifted, $\mathbf{v}' = \mathbf{v} - \mathbf{U}$. The value of $f$ is unchanged.
 - **Electric field.** The field is transformed into the moving frame at each time sample:
