@@ -1,0 +1,23 @@
+#!/bin/sh
+# Refuse commits that change fipcore/*.py without touching the docs.
+# Put [skip-docs] in the commit message when no doc change is needed.
+# Enable once per clone with: git config core.hooksPath .githooks
+
+staged=$(git diff --cached --name-only)
+
+# No fipcore Python changes: nothing to check.
+echo "$staged" | grep -q '^fipcore/.*\.py$' || exit 0
+
+# At least one of the two docs is staged: fine.
+echo "$staged" | grep -qE '^docs/(pipeline|methods_notes)\.md$' && exit 0
+
+# Explicitly marked as needing no doc change: fine.
+grep -q '\[skip-docs\]' "$1" && exit 0
+
+cat >&2 <<'EOF'
+Commit refused: fipcore/*.py changed but neither docs/pipeline.md
+nor docs/methods_notes.md is staged.
+  - Update and stage the docs, or
+  - add [skip-docs] to the commit message if no doc change is needed.
+EOF
+exit 1
