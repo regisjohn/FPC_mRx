@@ -212,6 +212,7 @@ is subtracted from the measured distribution, giving $\delta f = f - f_0$.
 
 On the same 30 ms time base:
 - **Current density** from moments, $\mathbf{J} = n_e e(\mathbf{V}_i - \mathbf{V}_e)$, assuming quasi-neutrality ($n_i = n_e$). The ion velocity is interpolated to the DES cadence.
+- **Bulk flows** $\mathbf{V}_e$ and $\mathbf{V}_i$ are given both in the spacecraft frame and in the reconnection frame, $\mathbf{V}-\mathbf{U}$, in GSE, FAC and LMN. The current density is the same in both frames.
 - **Energy conversion rate** $\mathbf{J}\cdot\mathbf{E}'$ and its components $J_jE'_j$, in GSE, FAC and LMN, using $\mathbf{E}'$ from §6. This provides an independent, moment-based comparison for the FPC energy transfer rate of §8.
 - **Plasma beta** for electrons and ions, $\beta = nk_BT/(B^2/2\mu_0)$. It is computed separately with $T_\parallel$, with $T_\perp$, and with the scalar $T = (T_\parallel + 2T_\perp)/3$.
 

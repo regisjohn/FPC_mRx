@@ -34,7 +34,7 @@ The code is organized as a pipeline that writes to an HDF5 file, with separate p
 
 - **tplot namespace:** functions pass data between each other as pyspedas tplot variable *names* (strings such as `'bvec_gse_dwn'`, `'evec_lor_fac'`), not arrays. `fpc_mrx_main` renames the raw MMS variables to short names (`nrgy`, `scpot`, `vdf_raw`, `bvec_gse`, and so on) that the downstream functions expect. tplot variables do not overwrite reliably, so every master function starts with `del_data('*')`. Keep this call in any new master function.
 - **Cadence:** all quantities are put on the DES 30 ms time base. `helper_utils.downsample_cad` handles faster fields and `upsample_cad` handles the ion moments.
-- **Frames:** FAC is built from B with `other_dim='Xgse'`. LMN comes from `coord_utils.lmn_matrix_make`. The reconnection-frame shift uses the ion bulk velocity, and its sign is flipped at the X-line index found from the B_L reversal (`helper_utils.bl_recx_idx`, `vel_proc.vi_bl_flip`).
+- **Frames:** FAC is built from B with `other_dim='Xgse'`. LMN comes from `coord_utils.lmn_matrix_make`. The reconnection frame moves at U = V_i(t_X), the ion bulk velocity at the X-line index found from the B_L reversal (`helper_utils.bl_recx_idx`; `vel_proc.vi_bl_flip` returns V_i there, and "flip" refers to B_L). Velocities are shifted v′ = v − U and E′ = E + U×B.
 - **Two binning flavours:** `*_vol` is volume-weighted (sum of f·dv³) and `*_avg` is a plain average. Both are saved.
 - **Species strings:** the code uses `'e'` or `'ion'` (see `CHARGE` and `MASS_ENERGY` dicts). `fpc_mrx_main` hardcodes `des_*` variable names, so in practice it is electron-only.
 - **Array shapes:**

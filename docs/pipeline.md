@@ -286,7 +286,9 @@ Computed on the DES time base, with ion moments interpolated to it (§2):
 - **Current density from moments.** $\mathbf{J} = n_e\,e\,(\mathbf{V}_i-\mathbf{V}_e)$, in nA m⁻². The electron density is used for both species, which assumes quasi-neutrality. $\mathbf{J}$ is rotated into FAC and LMN with the matrices from §5, read back from the HDF5 file.
 - **Energy transfer.** $\mathbf{J}\cdot\mathbf{E}'$ and its three components $J_jE'_j$ in GSE, FAC and LMN, in nW m⁻³, using $\mathbf{E}'$ from §5.1 ([`analysis/jdotE_proc.compute_jdotE`](../fipcore/analysis/jdotE_proc.py)). `JE_tot` (§7.2) is in W m⁻³, a factor of 10⁹ different.
 - **Plasma beta** (`helper_utils.compute_beta_par/perp/scalar`): $\beta = n k T/(B^2/2\mu_0)$, computed separately with $T_\parallel$, $T_\perp$ and $T=(T_\parallel+2T_\perp)/3$, for electrons and ions. $|B|$ is the 30 ms-averaged FGM magnitude.
-- **Bulk velocities.** $\mathbf{V}_e$ and $\mathbf{V}_i$, rotated into FAC and LMN.
+- **Bulk velocities.** $\mathbf{V}_e$ and $\mathbf{V}_i$ are saved in two frames:
+  - spacecraft frame (`bulk_ve`, `bulk_vi`), rotated into FAC and LMN;
+  - reconnection frame (`bulk_ve_recx`, `bulk_vi_recx`): $\mathbf{V}-\mathbf{U}$ in GSE, with $\mathbf{U}$ = `gse/bulk_vi_rev` read from the file (§5.1), then rotated into FAC and LMN. $\mathbf{J}$ does not depend on the frame, because $\mathbf{U}$ cancels in $\mathbf{V}_i-\mathbf{V}_e$.
 - **`bg_ratio`** (guide-field ratio) is stored as metadata only.
 - **Energy spectrograms.** The omnidirectional electron and ion energy spectra are saved to a separate `.pyspd` tplot file next to the HDF5 file.
 
@@ -349,4 +351,4 @@ Results are written to `data/mms{probe}_{rate}_{f|df}_{species}_{Δ:.2f}_{YYYYMM
 | `fac` | `rot_mat`, `vv`, `vmap`, `evec_lor`, `bvdf_vol`, `bvdf_avg`, `npts_vol`, `Cprime_vol`, `Cprime_raw`, `bCprime_vol`, `bCprime_avg`, `npts_vol_cp`, `JE_tot`, `c_vol`, `c_avg`, `binc`, `binc_n`, `edges`, `edges_n`; plus `vdf_eq` (δf runs) and `cx_folds`, `cy_folds`, `cz_folds` (after `fpc_mrx_fold`) |
 | `lmn` | as `fac` (without `vdf_eq` and the folds), plus `bvec` and `eigvals` |
 
-`fpc_mrx_plasma_params` adds moment-based quantities to the same groups: densities, temperatures, `bmag` and the beta profiles in `meta`, and `bulk_ve`, `bulk_vi`, `jvec` and `jdotE` in `gse`, `fac` and `lmn`.
+`fpc_mrx_plasma_params` adds moment-based quantities to the same groups: densities, temperatures, `bmag` and the beta profiles in `meta`, and `bulk_ve`, `bulk_vi`, `bulk_ve_recx`, `bulk_vi_recx`, `jvec` and `jdotE` in `gse`, `fac` and `lmn`.

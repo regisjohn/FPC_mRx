@@ -532,6 +532,7 @@ def fpc_mrx_plasma_params(trange, probe='1', data_rate='brst', level='l2', speci
         evec_lmn = f["lmn"]["evec_lor"][:]
         fac_mat = f["fac"]['rot_mat'][...]
         lmn_mat = f["lmn"]['rot_mat'][...]
+        bulk_vi_rev = f["gse"]["bulk_vi_rev"][...] # Frame velocity U = V_i(t_X), km/s
 
     # Computing current density in nA/m^2 in gse, fac and lmn
     jvec_gse = den_e.reshape(-1, 1) * q_e * (bulk_vi_gse - bulk_ve_gse)*1e18
@@ -555,6 +556,16 @@ def fpc_mrx_plasma_params(trange, probe='1', data_rate='brst', level='l2', speci
 
     _, bulk_ve_lmn = coord.rotate_to_lmn(bulk_ve_gse, lmn_mat)
     _, bulk_vi_lmn = coord.rotate_to_lmn(bulk_vi_gse, lmn_mat)
+
+    # Bulk flow in the reconnection frame: shift by U in GSE, then rotate
+    bulk_ve_recx_gse = bulk_ve_gse - bulk_vi_rev
+    bulk_vi_recx_gse = bulk_vi_gse - bulk_vi_rev
+
+    _, bulk_ve_recx_fac = coord.rotate_to_fac(bulk_ve_recx_gse, fac_mat)
+    _, bulk_vi_recx_fac = coord.rotate_to_fac(bulk_vi_recx_gse, fac_mat)
+
+    _, bulk_ve_recx_lmn = coord.rotate_to_lmn(bulk_ve_recx_gse, lmn_mat)
+    _, bulk_vi_recx_lmn = coord.rotate_to_lmn(bulk_vi_recx_gse, lmn_mat)
 
     # Computing plasma beta profiles
     beta_e_para = hutil.compute_beta_par(den_e, te_para, bmag)
@@ -587,18 +598,24 @@ def fpc_mrx_plasma_params(trange, probe='1', data_rate='brst', level='l2', speci
         "gse": {
             "bulk_ve": bulk_ve_gse,
             "bulk_vi": bulk_vi_gse,
+            "bulk_ve_recx": bulk_ve_recx_gse,
+            "bulk_vi_recx": bulk_vi_recx_gse,
             "jvec": jvec_gse,
             "jdotE": jdotE_gse
         },
         "fac": {
             "bulk_ve": bulk_ve_fac,
             "bulk_vi": bulk_vi_fac,
+            "bulk_ve_recx": bulk_ve_recx_fac,
+            "bulk_vi_recx": bulk_vi_recx_fac,
             "jvec": jvec_fac,
             "jdotE": jdotE_fac
         },
         "lmn": {
             "bulk_ve": bulk_ve_lmn,
             "bulk_vi": bulk_vi_lmn,
+            "bulk_ve_recx": bulk_ve_recx_lmn,
+            "bulk_vi_recx": bulk_vi_recx_lmn,
             "jvec": jvec_lmn,
             "jdotE": jdotE_lmn
         }

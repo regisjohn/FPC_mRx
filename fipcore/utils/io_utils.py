@@ -55,6 +55,8 @@ UNITS_MAP = {
     "bulk_ve": "km/s", 
     "bulk_vi": "km/s",
     "bulk_vi_rev": "km/s",
+    "bulk_ve_recx": "km/s",
+    "bulk_vi_recx": "km/s",
     "r_gse": "km", "v_gse": "km/s",
     "r_lmn": "km", "v_lmn": "km/s",
     "r_recx": "km", "v_recx": "km/s",
